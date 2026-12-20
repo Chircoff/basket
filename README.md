@@ -171,17 +171,15 @@ docs/        immagini di questo README
 
 ### Il ciclo di gioco
 
-Lo stato vive in un unico oggetto, `S`: schermata, modalità, punti, tempo, palloni in volo. A ogni fotogramma:
+Lo stato vive in un unico oggetto, `S`: schermata, modalità, punti, tempo, palloni in volo. A ogni fotogramma il gioco aggiorna, in quest'ordine:
 
-```mermaid
-flowchart LR
-    U[Telecamera e tempo] --> R[Regole della modalità]
-    R --> F[Fisica dei palloni]
-    F --> N[Retina]
-    N --> A[Pubblico, LED, particelle]
-    A --> D[Rendering 3D ed effetti]
-    D --> O[Tratto disegnato sopra la scena]
-```
+1. telecamera e tempo;
+2. regole della modalità in corso;
+3. fisica dei palloni;
+4. retina;
+5. pubblico, pannelli LED e particelle;
+6. rendering 3D ed effetti;
+7. il tratto disegnato dal giocatore, sopra la scena.
 
 ### Grafica
 
